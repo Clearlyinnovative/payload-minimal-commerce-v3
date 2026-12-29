@@ -3,6 +3,7 @@ import { execFile } from 'node:child_process'
 import { createServer, type Server } from 'node:http'
 import { sql } from '@payloadcms/db-postgres'
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from 'vitest'
+import { GET as checkRoute } from '@/app/(shop)/orders-check/route'
 import { checkOrders } from '@/store/buy'
 import { env } from '@/env'
 import { testEnv } from './env'
@@ -267,3 +268,31 @@ test('the command exits with an error when Stripe cannot say, or the database is
   expect(away.code).toBe(1)
   expect(away.output).not.toContain('not-a-password')
 }, 180_000)
+
+const knock = (authorization?: string): Promise<Response> => checkRoute(new Request('http://localhost:3000/orders-check', authorization === undefined ? {} : { headers: { authorization } }))
+test('the address for hosts that can only call one settles overdue orders, for the caller who knows the secret', async () => {
+  const { id } = await overdue()
+  for (const wrong of [undefined, '', 'Bearer ', 'Bearer undefined', `Bearer ${testEnv.CRON_SECRET}x`, testEnv.CRON_SECRET]) {
+    const refused = await knock(wrong)
+    expect([wrong, refused.status, await refused.text()]).toEqual([wrong, 401, ''])
+  }
+  expect(await statusOf(id)).toBe('pending')
+  const done = await knock(`Bearer ${testEnv.CRON_SECRET}`)
+  expect([done.status, done.headers.get('cache-control'), await done.text()]).toEqual([200, 'no-store', ''])
+  expect(await statusOf(id)).toBe('expired')
+})
+test('the address stays shut when no secret is set', async () => {
+  const { id } = await overdue()
+  const secret = env.CRON_SECRET
+  env.CRON_SECRET = undefined
+  try {
+    for (const guess of [undefined, 'Bearer ', 'Bearer undefined']) expect((await knock(guess)).status).toBe(401)
+  } finally { env.CRON_SECRET = secret }
+  expect(await statusOf(id)).toBe('pending')
+})
+test('the address answers 500 when an order could not be settled, so the host shows a failed run', async () => {
+  const { id } = await overdue()
+  fakeStripe.down = true
+  try { expect((await withLog(() => knock(`Bearer ${testEnv.CRON_SECRET}`))).result.status).toBe(500) } finally { fakeStripe.down = false }
+  expect(await statusOf(id)).toBe('pending')
+})

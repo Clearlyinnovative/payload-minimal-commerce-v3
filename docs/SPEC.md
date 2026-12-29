@@ -33,7 +33,7 @@ flowchart LR
   store --> db[(Postgres)]
   store -- opens and checks checkouts --> stripe[Stripe]
   stripe -- "Stripe webhook: POST /stripe-webhook" --> store
-  admin --> photos[(media folder)]
+  admin --> photos[(media folder or storage bucket)]
 ```
 
 On a live site, these must be running. Installing the code sets up neither the webhook nor the cron job.
@@ -49,7 +49,7 @@ flowchart LR
 ```
 src/
 ├─ app/
-│  ├─ (shop)/            the shop's pages and cart, and the routes buy, cancel and stripe-webhook
+│  ├─ (shop)/            the shop's pages and cart, and the routes buy, cancel, stripe-webhook and orders-check
 │  ├─ (payload)/         the admin and Payload's REST API (provided)
 │  ├─ sitemap.ts
 │  └─ robots.ts
@@ -161,6 +161,7 @@ Tables the store builds itself use TanStack Table (`@tanstack/react-table` 9.3.7
 | `GET /cancel?code=…` | Stripe's back arrow | 303 to the cart, the product page or the home page |
 | `POST /cancel` | A shopper who came back with the browser's Back button | 200 `{ ended }`, or 400, 502 |
 | `POST /stripe-webhook` | Stripe's signed messages | 200, 400 or 500 |
+| `GET /orders-check` | A host's scheduler, with `CRON_SECRET` | 200, 401 or 500 |
 
 The full reference is in [API.md](API.md). Redirects are built from `SITE_URL`, never from the request. The home address has no slash at the end.
 
@@ -263,6 +264,8 @@ Two kinds of pending order stay:
 
 ### Schedule it
 
+**On Vercel,** `vercel.json` already schedules it every 15 minutes, through the address [`GET /orders-check`](API.md#get-orders-check) ([VERCEL.md](VERCEL.md#how-long-items-are-held)). Any host that can call an address with a header can use that too. The rest of this section is for other hosts.
+
 It is a command that runs once and stops, not a service. Something has to start it every minute: your host's scheduler, or `cron` on your own server. It needs the project folder with its packages installed, and the settings, either in `.env` in that folder or in the environment the scheduler gives it. A scheduler often doesn't get the site's environment variables.
 
 With `cron`, run `crontab -e` and add these two lines at the end (the `PATH` line applies to every job below it). Change `/srv/store` to your folder, and make `PATH` include the folder that `which node` shows:
@@ -319,7 +322,7 @@ For production:
 - `SITE_URL` must be exactly the address people use, and start with `https:`. The admin's login and every redirect depend on it.
 - Run `npm run migrate` as part of each release, and [back up](DATABASE.md#backup) first.
 - [Schedule `orders:check`](#schedule-it). The other scripts are listed in the [README](../README.md#commands).
-- Photos are saved in the `media/` folder. Some hosts, such as Vercel, lose it, so they need a storage adapter ([photos](../README.md#what-a-live-site-needs-running)).
+- Photos are saved in the `media/` folder. Some hosts, such as Vercel, lose it. There, set `S3_BUCKET` to keep them in a storage bucket ([photos](../README.md#what-a-live-site-needs-running)).
 - Uploads can be up to 20 MB.
 - Give Stripe a webhook of its own ([STRIPE-SETUP.md](STRIPE-SETUP.md#a-live-site)).
 
@@ -354,6 +357,8 @@ For production:
 ## Settings
 
 All of them are in `.env.example`. `src/env.ts` checks them with Zod and stops the app with a message that names what is wrong, at build and at start. The Stripe placeholders in `.env.example` pass the check, so you can look around before you have a Stripe account. Some rules go beyond the format: `PAYLOAD_SECRET` has at least 32 characters, `SITE_URL` has no slash or path after the address, `CHECKOUT_MINUTES` is from 5 to 1439, `DEMO_MODE` is refused with a live Stripe key (`sk_live_` or `rk_live_`), a live key also needs a `STRIPE_WEBHOOK_SECRET` that looks real (`whsec_` and at least 24 letters or digits), and `CURRENCY` can't be `isk`, `ugx`, `bhd`, `jod`, `kwd`, `omr` or `tnd`, which the store can't price the way [Stripe charges them](https://docs.stripe.com/currencies).
+
+The settings for photo storage and `CRON_SECRET` may stay empty. With `S3_BUCKET` set, the region and the two keys are needed too. `CRON_SECRET` has at least 16 characters: letters, digits, `-` or `_`.
 
 ## Sample products and the demo
 

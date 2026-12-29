@@ -11,7 +11,7 @@ const admins = async (): Promise<number> => (await payload.count({ collection: '
 // Goes under Payload, past the rule that keeps the last admin.
 const removeAllAdmins = () => payload.db.deleteMany({ collection: 'admins', where: {} })
 const visit = (path: string, method = 'GET') => proxy(new NextRequest(`http://localhost:3000${path}`, { method }))
-const paths = ['/', '/products/blue-print', '/thanks', '/robots.txt', '/sitemap.xml', '/buy', '/cancel?code=x', '/stripe-webhook', '/admin', '/admin/create-first-user', '/api/products', '/api/admins/init', '/api/admins/first-register', '/_next/static/x.js']
+const paths = ['/', '/products/blue-print', '/thanks', '/robots.txt', '/sitemap.xml', '/buy', '/cancel?code=x', '/stripe-webhook', '/orders-check', '/admin', '/admin/create-first-user', '/api/products', '/api/admins/init', '/api/admins/first-register', '/_next/static/x.js']
 const firstRegister = () => api('POST', 'admins/first-register', login('web@example.com'))
 
 beforeAll(async () => { await removeAllAdmins() })

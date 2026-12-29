@@ -17,12 +17,12 @@ The commands are written for macOS and Linux. On Windows, run them in WSL. We ha
 1. Get a copy. Open a terminal in the folder where you keep your projects and run:
 
    ```bash
-   npx create-next-app@latest my-store --skip-install --example https://github.com/Clearlyinnovative/payload-minimal-commerce-v3
+   npx create-next-app@latest my-store --skip-install --example https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/tree/vercel
    ```
 
    If it asks to install `create-next-app`, answer `y`. It puts the store in a new folder, `my-store`. Its last lines suggest `npm run dev`, but the store needs the steps below first: run `cd my-store`, then `npm ci`. A warning about install scripts is normal.
 
-   Or get the copy from GitHub: press **Use this template** to make your own repository and clone it, or press **Code**, then **Download ZIP**, and unzip it. Open a terminal in its folder and run `npm ci`.
+   Or get the copy from GitHub: press **Use this template**, tick **Include all branches**, clone your new repository and run `git switch vercel` in it. Or choose the `vercel` branch, press **Code**, then **Download ZIP**, and unzip it. Open a terminal in its folder and run `npm ci`.
 
    Stay in that folder for the steps below.
 2. `cp .env.example .env`, then set two values in `.env`. Step 3 says when the database addresses need to change too.
@@ -82,15 +82,15 @@ Each file in `src/` starts by saying what it is for, except the ones Payload gen
 | Postgres 16 | There is no shop |
 | Photo storage that lasts: a disk that keeps the `media/` folder between updates, or a storage service (see below) | Product photos vanish |
 | **A Stripe webhook**: Stripe calls `https://<your site>/stripe-webhook` when a checkout is paid or runs out ([set it up](docs/STRIPE-SETUP.md#a-live-site)) | **Paid orders don't show as paid.** They stay "Awaiting payment" |
-| **`npm run orders:check` on a schedule**, about every minute ([how](docs/SPEC.md#schedule-it)) | Abandoned items stay held for 31 minutes or more, not `CHECKOUT_MINUTES`, and a payment message that Stripe's retries don't deliver is never recovered |
+| **`npm run orders:check` on a schedule**, about every minute, or every 15 on Vercel ([how](docs/SPEC.md#schedule-it)) | Abandoned items stay held for 31 minutes or more, not `CHECKOUT_MINUTES`, and a payment message that Stripe's retries don't deliver is never recovered |
 
 With **neither** the webhook nor the schedule, paid orders never show as paid, and every abandoned checkout holds its items for good.
 
-Your host must be able to run a command every minute.
+Your host must be able to run a command every minute, or call [an address](docs/API.md#get-orders-check) on a schedule.
 
-**Photos need real storage.** The store saves them in the `media/` folder on the server's own disk. That works on your computer, and on a server whose disk is kept and backed up. Many hosts wipe the disk on every release, and the photos go with it. There, add one of [Payload's storage adapters](https://payloadcms.com/docs/upload/storage-adapters), such as the one for Amazon S3 or Vercel Blob. The store doesn't include one. It can add columns to the photos table, so afterwards [make and run a migration](#commands).
+**Photos need real storage.** The store saves them in the `media/` folder on the server's own disk. That works on your computer, and on a server whose disk is kept and backed up. Many hosts wipe the disk on every release, and the photos go with it. There, set `S3_BUCKET` and the settings below it in `.env`, and the photos go to a storage bucket instead ([how](docs/VERCEL.md#another-storage-service)).
 
-**Vercel:** this version isn't enough there: photos can't be saved, and nothing can run `orders:check`. Use the [`vercel` branch](https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/tree/vercel) instead. It is the same store with both solved, and its guide takes you from nothing to a test site.
+**Vercel:** this branch is made for it. Follow [Run the store on Vercel](docs/VERCEL.md).
 
 ## Commands
 

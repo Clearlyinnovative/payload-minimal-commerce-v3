@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "npm ci",
+  "schedules": {
+    "orders-check": { "schedule": "*/15 * * * *", "path": "/orders-check", "requestMethod": "GET" }
+  }
+}

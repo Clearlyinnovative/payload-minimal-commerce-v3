@@ -1,0 +1,4 @@
+# Vercel's tool uploads every file that isn't listed here, whatever .gitignore says. Keep the settings and photos out.
+.env
+.env.*
+media

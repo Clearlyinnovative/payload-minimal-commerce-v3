@@ -163,17 +163,19 @@ What was sold: one row for each variant in the order, so add up over all lines. 
 
 ### `media`
 
-Product photos. The table holds the file's name and size. **The files themselves are in the `media/` folder, not in the database.** Everyone sees every column, also for photos of hidden products. Only admins change them.
+Product photos. The table holds the file's name and size. **The files themselves are in the `media/` folder, or in the storage bucket when `S3_BUCKET` is set, not in the database.** Everyone sees every column, also for photos of hidden products. Only admins change them.
 
 | Column | Type | Required | Default | Who sees it | Meaning |
 | --- | --- | --- | --- | --- | --- |
 | `id` | uuid | yes | - | Public | The record's id |
 | `alt` | varchar | yes | - | Public | Description of the picture |
+| `prefix` | varchar | no | `''` | Public | The storage package's column for a folder. The store uses none |
+| `_objectkey` | varchar | no | - | Public | The file's folder in the bucket. Empty for files in `media/` |
 | `updated_at` | timestamptz(3) | yes | `now()` | Public | Last saved |
 | `created_at` | timestamptz(3) | yes | `now()` | Public | Created |
 | `url` | varchar | no | - | Public | Address of the file |
 | `thumbnail_u_r_l` | varchar | no | - | Public | Payload's column for a thumbnail. The store makes none |
-| `filename` | varchar | no | - | Public | Name in `media/` |
+| `filename` | varchar | no | - | Public | Name in `media/` or in the bucket |
 | `mime_type` | varchar | no | - | Public | PNG, JPEG or WebP |
 | `filesize` | numeric | no | - | Public | Bytes |
 | `width` | numeric | no | - | Public | Pixels |
@@ -441,7 +443,7 @@ None of this was tried against a hosted database.
 
 ### Backup
 
-A backup is two things: the database and the `media/` folder. Both commands run from the project folder. The dump holds personal data and password hashes: keep it private and outside the project.
+A backup is two things: the database and the `media/` folder, or the storage bucket if you use one (copy that with your storage service's own tools). Both commands run from the project folder. The dump holds personal data and password hashes: keep it private and outside the project.
 
 ```sh
 mkdir -p "$HOME/store-backups"

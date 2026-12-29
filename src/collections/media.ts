@@ -3,7 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { takeTurn } from '../store/db'
 import { isAdmin } from './admins'
 
-// Files are saved in ./media. Hosts such as Vercel lose them, so a live site needs a storage adapter.
+// Files are saved in ./media, or in a storage bucket when S3_BUCKET is set. Hosts that wipe their disk lose ./media.
 /** Product photos. Anyone may see them; only admins add, change or delete them. */
 export const media: CollectionConfig = {
   slug: 'media',

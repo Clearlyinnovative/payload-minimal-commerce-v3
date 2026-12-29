@@ -221,6 +221,29 @@ HTTP/1.1 400 Bad Request
 
 To send real test messages, see [STRIPE-SETUP.md](STRIPE-SETUP.md).
 
+## `GET /orders-check`
+
+**Who calls it:** the scheduler of a host that can't run `npm run orders:check`, such as Vercel. It does the same work ([`orders:check`](SPEC.md#orderscheck)).
+
+**Input:** the header `Authorization: Bearer <CRON_SECRET>`. Vercel sends it by itself.
+
+All answers have an empty body and are `no-store`.
+
+| Status | Meaning | What to do |
+| --- | --- | --- |
+| 200 | Every overdue order is settled | Nothing |
+| 401 | The secret is wrong, or `CRON_SECRET` isn't set | Set it, and restart or deploy again |
+| 500 | An order could not be settled, or the store could not start | Read the log. The next run tries again |
+
+<!-- check: orders-check-401 -->
+```sh
+curl -i http://localhost:3000/orders-check
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+```
+
 ## Payload's REST API
 
 Payload gives every collection the usual REST routes. The admin uses them, and they follow the store's access rules: see [Who may do what](SPEC.md#who-may-do-what). [Payload's REST documentation](https://payloadcms.com/docs/rest-api/overview) describes the query parameters.
@@ -232,6 +255,7 @@ Payload gives every collection the usual REST routes. The admin uses them, and t
 | `GET /api/products`, `GET /api/products/<id>` | Products that are for sale | Other products, and `newVariantPrice` |
 | `GET /api/variants`, `GET /api/variants/<id>` | Active variants of products for sale | Other variants, `totalStock` and `optionKey` |
 | `GET /api/media`, `GET /api/media/file/<name>` | Every photo, also those of hidden products | Nothing |
+| `POST /api/storage-s3-generate-signed-url`, only with a storage bucket | An address to upload one photo to, for an admin. Anyone else: 403 | - |
 | `/api/orders`, `/api/admins` | Nothing: 403 | Everything |
 
 Lists come in pages: `docs`, with fields such as `totalDocs` and `hasNextPage`.

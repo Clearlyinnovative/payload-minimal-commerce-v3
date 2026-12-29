@@ -2,6 +2,8 @@
 import { z } from 'zod'
 
 const text = (pattern: RegExp, hint: string) => z.string({ error: hint }).regex(pattern, hint)
+/** A setting that may be missing. An empty line in .env counts as missing. */
+const optional = <T extends z.ZodType>(setting: T) => z.preprocess((value) => value || undefined, setting.optional())
 const address = (protocol: RegExp, hint: string) => z.url({ protocol, error: hint })
 
 // The most is Stripe's 24 hours, less a minute for clocks that differ.
@@ -33,10 +35,25 @@ const settings = z
      * Stripe's page ends, after 31 minutes or more.
      */
     CHECKOUT_MINUTES: text(/^\d+$/, checkoutHint).transform(Number).pipe(z.number().min(5, checkoutHint).max(1439, checkoutHint)).default(10),
+    /** Opens `/orders-check` to a host's scheduler. Without it, that address refuses everyone. */
+    CRON_SECRET: optional(text(/^[A-Za-z0-9_-]{16,}$/, '16 or more letters, digits, - or _')),
+    /** The bucket that keeps the photos. Without it, they are saved in ./media, and the four settings below are not used. */
+    S3_BUCKET: optional(z.string()),
+    /** The storage service's address. Not needed for Amazon's own S3. The names are the ones these services and hosts use themselves. */
+    AWS_ENDPOINT_URL_S3: optional(address(/^https?$/, "the https:// address of the storage service")),
+    AWS_REGION: optional(z.string()),
+    AWS_ACCESS_KEY_ID: optional(z.string()),
+    AWS_SECRET_ACCESS_KEY: optional(z.string()),
     /** True on the public demo only: the reset may delete orders, and shop pages ask not to be indexed. */
     DEMO_MODE: z.enum(['true', 'false'], { error: 'true or false' }).transform((value) => value === 'true'),
   })
   .refine((s) => !(s.DEMO_MODE && isLive(s.STRIPE_SECRET_KEY)), { path: ['DEMO_MODE'], message: 'cannot be true with a live Stripe key' })
+  .superRefine((s, context) => {
+    if (!s.S3_BUCKET) return
+    for (const name of ['AWS_REGION', 'AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY'] as const) {
+      if (!s[name]) context.addIssue({ code: 'custom', path: [name], message: 'needed because S3_BUCKET is set' })
+    }
+  })
   // Whoever knows this secret can sign a message that marks an order as paid, and the one in .env.example is public.
   .refine((s) => !isLive(s.STRIPE_SECRET_KEY) || /^whsec_[A-Za-z0-9+/=]{24,}$/.test(s.STRIPE_WEBHOOK_SECRET), { path: ['STRIPE_WEBHOOK_SECRET'], message: "with a live Stripe key, the whole signing secret of your live site's webhook" })
 
