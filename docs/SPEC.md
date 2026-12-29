@@ -308,14 +308,7 @@ The store writes its log to the output of `npm run start`, and `orders:check` to
 
 ## Running the store
 
-Set it up in this order:
-
-1. `npm ci`
-2. Copy `.env.example` to `.env` and fill it in.
-3. Create the [databases](DATABASE.md#setup-and-running).
-4. `npm run migrate`
-5. `npm run admin:create`
-6. Start the site (`npm run dev`, or `npm run build` and `npm run start`).
+The steps, in order, are in the README: [on your computer](../README.md#run-it-on-your-computer) and [going live](../README.md#going-live).
 
 `npm run admin:create` asks for an email and a password, and makes the first admin. It is the only way to make the first one. Passwords need at least 12 characters. Add more admins in the admin panel.
 

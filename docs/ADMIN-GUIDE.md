@@ -40,11 +40,12 @@ Under **Photos**, press **Create New**, choose a file, type a short description 
 
 ## Add a product with sizes and colors
 
-1. Start as for a simple product.
-2. Under **Options**, press **Add Option**. Type `Size` as its **Name**. Under **Values**, type each value, such as `A4` and `A3`, and press Enter after each.
+1. Do steps 1 to 3 of [a simple product](#add-a-simple-product).
+2. Under **Options**, press **Add Option**. Type `Size` as its **Name**. Under **Values**, type each value, such as `A4` and `A3`, and press Enter after each. The box says **Select a value**, but you type your own.
 3. Add another option. Name it `Color`, with values such as `Black` and `White`.
 4. Type the **Price for new variants**.
-5. Press **Save**.
+5. Tick **For Sale** when you want shoppers to see it.
+6. Press **Save**.
 
 The shop makes one variant for every combination: here A4 / Black, A4 / White, A3 / Black and A3 / White. Each has your price, stock 0 and a suggested SKU. [Set the stock](#set-price-and-stock) for each.
 

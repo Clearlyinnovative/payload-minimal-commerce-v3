@@ -8,17 +8,27 @@ Free to use, change and sell under the [MIT license](LICENSE), as long as you ke
 
 ## Run it on your computer
 
-You need Node 24.22.3 or newer in the 24 line (or 22.23.5+), Postgres 16, a Stripe account in test mode, and Stripe's command-line tool.
+You need Node 24.22.3 or newer in the 24 line (or 22.23.5+), a Stripe account in test mode, Stripe's command-line tool, and Postgres 16. For Postgres, install [Docker Desktop](https://docs.docker.com/get-started/get-docker/) and leave it open: the database steps run Postgres in it. Or use a Postgres 16 you already have.
 
-1. Get a copy: on GitHub, press **Code**, then **Download ZIP**, or clone it. Open a terminal in its folder and run `npm ci`.
-2. `cp .env.example .env`, then fill it in. For Stripe, do parts 1 to 3 of [Stripe setup](docs/STRIPE-SETUP.md): install its tool, sign in and copy your test key. The webhook secret comes in step 6.
+Check Node first with `node -v`. With an older one, `npm ci` only warns, so it is easy to miss. If yours is older, get Node 24 from [nodejs.org](https://nodejs.org/en/download).
+
+The commands are written for macOS and Linux. On Windows, run them in WSL. We haven't tried that.
+
+1. Get a copy: on GitHub, press **Code**, then **Download ZIP**, or clone it. Open a terminal in its folder and run `npm ci`. A warning about install scripts is normal.
+2. `cp .env.example .env`, then set two values in `.env`. Step 3 says when the database addresses need to change too.
+   - `PAYLOAD_SECRET`: run `openssl rand -hex 32` and paste what it prints.
+   - `STRIPE_SECRET_KEY`: do parts 1 to 3 of [Stripe setup](docs/STRIPE-SETUP.md), which install Stripe's tool, sign in and copy your test key. The webhook secret comes in step 6.
 3. [Create the two databases](docs/DATABASE.md#two-databases).
-4. `npm run migrate`, then `npm run admin:create`, which asks for an email and a password of at least 12 characters. Until the first admin exists, every page answers 503.
-5. `npm run seed` for sample products, then `npm run dev`. The shop is at http://localhost:3000 and the admin at http://localhost:3000/admin. If something else uses port 3000, stop it first.
+4. `npm run migrate`, then `npm run admin:create`, which asks for an email and a password of at least 12 characters. Until the first admin exists, every page answers 503. The warning `No email adapter provided` is normal: the store sends no email.
+5. `npm run seed` for sample products, then `npm run dev`. The shop is at http://localhost:3000 and the admin at http://localhost:3000/admin. If something else uses port 3000, stop it first, or [use another port](#if-port-3000-is-taken).
 6. In a second terminal, leave `stripe listen --latest --all-snapshot --forward-to localhost:3000/stripe-webhook` running. It brings Stripe's payment messages to your computer. Put the `whsec_` secret it prints in `.env` as `STRIPE_WEBHOOK_SECRET`, and restart `npm run dev`.
-7. Buy something: open a print, press **Add to cart**, open the cart, press **Checkout**, and pay with Stripe's test card, `4242 4242 4242 4242`, with any future date and any three digits. The order shows as **Paid** in the admin.
+7. Buy something: open a print, press **Add to cart**, open the cart, press **Checkout**, and pay with Stripe's test card, `4242 4242 4242 4242`, any future date and any three digits. Make up an email, a name and a US address (`SHIPPING_COUNTRIES` in `.env` sets the countries). The order shows as **Paid** in the admin.
 
 If a step doesn't work, see [If something goes wrong](docs/STRIPE-SETUP.md#if-something-goes-wrong).
+
+### If port 3000 is taken
+
+`npm run dev` then picks another port by itself, but signing in to the admin doesn't work there. To use port 3001, set `SITE_URL=http://localhost:3001` in `.env`, start the store with `npm run dev -- -p 3001`, and write 3001 instead of 3000 in the `stripe listen` command. The shop is then at http://localhost:3001.
 
 ## Find your way around
 
@@ -84,7 +94,7 @@ Vercel's [terms](https://vercel.com/legal/terms) keep the free plan for personal
 | | `npm run demo:reset` | Public demo only: **deletes every order**, then seeds. Does nothing unless `DEMO_MODE=true` |
 | Only when changing code | `npm run generate` | Rewrites Payload's types after you change a collection |
 | | `npm run migrate:create -- <name>` | Writes the database change for it. Then run `npm run migrate` |
-| | `npm run check` | Types, lint and tests. **The tests wipe the database in `TEST_DATABASE_URL`**, and each run leaves a few more small pictures in `media` (`typecheck`, `lint` and `test` run one part) |
+| | `npm run check` | Types, lint and tests. **The tests wipe the database in `TEST_DATABASE_URL`**, and each run leaves a few more small pictures in `media`. It takes a minute or two and prints errors on purpose: what counts is the summary at the end, which should say `passed` and never `failed` (`typecheck`, `lint` and `test` run one part) |
 
 ## Going live
 

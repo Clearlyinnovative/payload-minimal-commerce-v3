@@ -41,7 +41,7 @@ It prints a signing secret that starts with `whsec_`. Put it in `.env` after `ST
 
 ## 5. Make a test purchase
 
-[Set up the store](SPEC.md#running-the-store) and start it. Open http://localhost:3000, open a product, choose its options if it has any, press Add to cart, open the cart and press Checkout. A new variant starts with stock 0, so set the stock first. The samples made by `npm run seed` have some stock already. On Stripe's page, use:
+[Set up the store](../README.md#run-it-on-your-computer) and start it. Open http://localhost:3000, open a product, choose its options if it has any, press Add to cart, open the cart and press Checkout. A new variant starts with stock 0, so set the stock first. The samples made by `npm run seed` have some stock already. On Stripe's page, use:
 
 - card `4242 4242 4242 4242`
 - any future date, any three-digit code
@@ -81,6 +81,7 @@ These are for your own computer. On a live site, look at the destination's Event
 | What you see | What to check |
 | --- | --- |
 | "The payment page could not be opened" | `STRIPE_SECRET_KEY` is mistyped, still the placeholder, or lacks a permission. The store's log says more |
+| Signing in to the admin doesn't work, or the store started on another port | Something else uses port 3000. See [If port 3000 is taken](../README.md#if-port-3000-is-taken) |
 | The order stays **Awaiting payment** after paying | `stripe listen` is running, and is signed in to the same account as the key |
 | `stripe listen` shows answer 400 | `STRIPE_WEBHOOK_SECRET` is not the one `stripe listen` printed, or the store was not restarted |
 | `stripe listen` shows answer 500 | The store could not save the order. Read its log, fix the cause, then run `stripe events resend <event id>` |

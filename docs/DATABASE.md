@@ -397,11 +397,11 @@ Don't run `migrate:down`, `migrate:reset`, `migrate:refresh` or `migrate:fresh` 
 
 ## Setup and running
 
-The order of all the set-up steps is in [Running the store](SPEC.md#running-the-store).
+The set-up steps, in order, are in the [README](../README.md#run-it-on-your-computer).
 
 ### Two databases
 
-The store needs one database for itself and one for the tests. **The tests wipe theirs**, and its name must end in `_test`. Use Docker, or your own Postgres 16:
+The store needs one database for itself and one for the tests. **The tests wipe theirs**, and its name must end in `_test`. Use [Docker](https://docs.docker.com/get-started/get-docker/), or [your own Postgres 16](#your-own-postgres):
 
 ```sh
 docker run -d --name minimal-commerce-db -e POSTGRES_PASSWORD=postgres -p 127.0.0.1:5432:5432 postgres:16
@@ -410,7 +410,24 @@ docker exec minimal-commerce-db createdb -U postgres minimal_commerce
 docker exec minimal-commerce-db createdb -U postgres minimal_commerce_test
 ```
 
-The addresses in `.env.example` match this. If port 5432 is taken, use another, such as `-p 127.0.0.1:5434:5432`, and change the addresses in `.env`. This simple password is for your own computer only. After a restart of your computer, run `docker start minimal-commerce-db`. Removing the container can lose its data.
+The addresses in `.env.example` match this. This simple password is for your own computer only. After a restart of your computer, run `docker start minimal-commerce-db`. Removing the container can lose its data.
+
+**If Docker says the port is already in use,** something else has port 5432. If the second command keeps printing errors, press Ctrl+C. The failed command leaves an empty container behind. Remove it:
+
+```sh
+docker rm minimal-commerce-db
+```
+
+Then run the four commands above again with another port in the first one, such as `-p 127.0.0.1:5434:5432`, and change `5432` to `5434` in both addresses in `.env`.
+
+### Your own Postgres
+
+```sh
+createdb minimal_commerce
+createdb minimal_commerce_test
+```
+
+Then put your own user and password in both addresses in `.env`: `postgres://<user>:<password>@localhost:5432/minimal_commerce`, and the same with `minimal_commerce_test`. If your Postgres asks for no password, leave out `:<password>`.
 
 ### Hosted Postgres
 
