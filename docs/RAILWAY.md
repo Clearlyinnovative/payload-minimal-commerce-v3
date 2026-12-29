@@ -17,7 +17,7 @@ The store is the same as the [`main` branch](../README.md). Nothing in the code 
 
 1. **Deploy the template.**
 
-   [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/j2_GKU)
+   [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/minimal-commerce-payload-397)
 
    It asks you for two things. On `store`, press **Configure** and paste your test key as `STRIPE_SECRET_KEY`. On `orders-check`, press **Configure** and save the schedule that is already filled in. Then press **Deploy**.
 

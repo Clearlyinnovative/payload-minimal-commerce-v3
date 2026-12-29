@@ -2,7 +2,7 @@
 
 For whoever maintains this store's "Deploy on Railway" button. It is what the [template](https://docs.railway.com/templates/create) holds, so that it can be checked or built again. To use the template, see [RAILWAY.md](RAILWAY.md).
 
-**Address:** https://railway.com/deploy/j2_GKU
+**Address:** https://railway.com/deploy/minimal-commerce-payload-397
 
 **Name:** Minimal Commerce (Payload 3.97)
 
@@ -76,7 +76,7 @@ RAILPACK_NODE_VERSION="24"
 Use this wherever the button goes, as [RAILWAY.md](RAILWAY.md) does:
 
 ```md
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/j2_GKU)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/minimal-commerce-payload-397)
 ```
 
-Sharing the address doesn't put the template in Railway's marketplace. That is a separate step, **Publish to Marketplace**.
+The template is [in Railway's marketplace](https://railway.com/deploy/minimal-commerce-payload-397). Publishing it there changed its address, and the old one stopped working. After you publish, unpublish or rename it, open the address again. If it changed, change it here, in [RAILWAY.md](RAILWAY.md) and on the [store's page](https://clearlyinnovative.github.io/payload-minimal-commerce-v3/).
