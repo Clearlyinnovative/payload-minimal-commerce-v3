@@ -104,12 +104,13 @@ npm run migrate</pre></li></ol>
 
 <section id="live" class="zone"><div class="in"><h2>A live store needs two things switched on</h2>
 <p class="lead" style="color:inherit">Neither one is set up by installing the code.</p>
+<p class="lead" style="color:inherit"><strong>Using Vercel?</strong> Follow the <a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/blob/vercel/docs/VERCEL.md">Vercel setup guide</a>. Its version of the store runs the order check for you, every 15 minutes. You still add the webhook.</p>
 <ol class="edits">
 <li><h3>A Stripe webhook</h3><p>In Stripe, give it your site’s address, so Stripe can tell the store that someone paid. <strong>Without it, paid orders don’t show as paid.</strong></p><pre>https://your-shop.example/stripe-webhook
 checkout.session.completed
 checkout.session.expired</pre></li>
-<li><h3>A job every minute</h3><p>Have your server run <code>npm run orders:check</code>. It frees items from abandoned checkouts on time and catches payments whose message was missed. Without it, abandoned items stay held for 31 minutes or more. With neither the job nor the webhook, they stay held for good.</p><pre>npm run orders:check</pre></li></ol>
-<p class="wide">You also need HTTPS, Postgres with backups, a place that keeps uploaded photos, and your own legal pages. A host that can only call a web address on a schedule can’t run the job. The setup guides list the steps in order.</p>
+<li><h3>A regular order check</h3><p>Have your server run <code>npm run orders:check</code> every minute. It frees items from abandoned checkouts on time and catches payments whose message was missed. Without it, abandoned items stay held for 31 minutes or more. With neither the job nor the webhook, they stay held for good.</p><pre>npm run orders:check</pre></li></ol>
+<p class="wide">You also need HTTPS, Postgres with backups, a place that keeps uploaded photos, and your own legal pages. If your host can’t run a command but can call a web address on a schedule, start from the Vercel version, which has an address for the check.</p>
 </div></section>
 
 <section class="end"><div class="in"><div class="two"><div><h2>Running on your computer in a few commands</h2><p class="lead">You need Node 24.22.3 or newer in the 24 line, Postgres 16, a Stripe account in test mode and Stripe’s command-line tool. Pause after copying the settings file to fill it in and create the two databases. <code>admin:create</code> asks for your email and a password. To test a purchase, keep <code>stripe listen</code> running in a second terminal, with the settings the README gives.</p><p class="lead">The template is free to use under the MIT license. <a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3">Get it on GitHub</a>, where the README walks through every step.</p></div>
