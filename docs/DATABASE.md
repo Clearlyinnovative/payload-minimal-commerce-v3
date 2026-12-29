@@ -418,7 +418,7 @@ The addresses in `.env.example` match this. This simple password is for your own
 docker rm minimal-commerce-db
 ```
 
-Then run the four commands above again with another port in the first one, such as `-p 127.0.0.1:5434:5432`, and change `5432` to `5434` in both addresses in `.env`.
+Then run the four commands above again with another port in the first one, such as `-p 127.0.0.1:5434:5432`, and change `5432` to `5434` in both addresses in `.env`. If that port is taken too, remove the container again and try another number.
 
 ### Your own Postgres
 

@@ -28,7 +28,14 @@ If a step doesn't work, see [If something goes wrong](docs/STRIPE-SETUP.md#if-so
 
 ### If port 3000 is taken
 
-`npm run dev` then picks another port by itself, but signing in to the admin doesn't work there. To use port 3001, set `SITE_URL=http://localhost:3001` in `.env`, start the store with `npm run dev -- -p 3001`, and write 3001 instead of 3000 in the `stripe listen` command. The shop is then at http://localhost:3001.
+`npm run dev` then picks another port by itself, but signing in to the admin doesn't work there. To use port 3001:
+
+1. Stop the store with Ctrl+C.
+2. Set `SITE_URL=http://localhost:3001` in `.env`.
+3. Start the store with `npm run dev -- -p 3001`. Use this command every time, also when step 6 says to restart.
+4. Write 3001 instead of 3000 in the `stripe listen` command.
+
+The shop is then at http://localhost:3001 and the admin at http://localhost:3001/admin.
 
 ## Find your way around
 
