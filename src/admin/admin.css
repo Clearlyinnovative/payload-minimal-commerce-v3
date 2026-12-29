@@ -1,0 +1,230 @@
+/* The price field and the price and stock grid. Payload's theme variables, so light and dark both work. */
+
+.price-field input,
+.variant-grid input:not([type='checkbox']),
+.variant-grid select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--theme-elevation-200);
+  border-radius: var(--style-radius-s);
+  background: var(--theme-input-bg);
+  color: var(--theme-text);
+  font: inherit;
+}
+
+/* A price that cannot be changed looks like Payload's own locked fields. */
+.price-field input:read-only {
+  background: var(--theme-elevation-100);
+  color: var(--theme-elevation-400);
+  cursor: not-allowed;
+}
+
+.price-field input[aria-invalid='true'],
+.variant-grid input[aria-invalid='true'] {
+  border-color: var(--theme-error-500);
+}
+
+.admin-error {
+  margin: 0.25rem 0 0;
+  color: var(--theme-error-500);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.variant-grid {
+  margin-top: 2rem;
+}
+
+.variant-grid table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.variant-grid th,
+.variant-grid td {
+  padding: 0.4rem 0.4rem 0.4rem 0;
+  border-bottom: 1px solid var(--theme-elevation-100);
+  text-align: left;
+  vertical-align: top;
+}
+
+.variant-grid thead th {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* A message widens its column rather than running down it one word at a time. */
+.variant-grid td .admin-error {
+  min-width: 12rem;
+}
+
+/* SKUs are the longest text, so that column gets the spare width. */
+.variant-grid td[data-label='SKU'] {
+  width: 100%;
+}
+
+.variant-grid td[data-label='SKU'] input {
+  min-width: 10rem;
+}
+
+.variant-grid td[data-label='Price'] input,
+.variant-grid td[data-label='Total stock'] input {
+  width: 7rem;
+}
+
+.variant-grid thead button,
+.variant-grid__open {
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.variant-grid__open {
+  text-decoration: underline;
+}
+
+/* The same shape as the shop's photos. The whole box can be pressed, with a photo or without. */
+.variant-grid__photo {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3.75rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px dashed var(--theme-elevation-300);
+  border-radius: var(--style-radius-s);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.variant-grid__photo:has(img) {
+  border-style: solid;
+}
+
+.variant-grid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.variant-grid tbody th {
+  white-space: nowrap;
+}
+
+.variant-grid tbody th .admin-error {
+  white-space: normal;
+}
+
+.variant-grid tbody th,
+.variant-grid td[data-label='Left'] {
+  padding-top: 0.8rem;
+}
+
+.variant-grid td[data-label='Active'] input {
+  margin-top: 0.6rem;
+}
+
+.variant-grid__filters,
+.variant-grid__save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+
+.variant-grid__filters label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.variant-grid__filters p,
+.variant-grid__save p {
+  margin: 0;
+}
+
+.variant-grid__hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* On a phone each variant is a block, and each value has its name in front of it. */
+@media (max-width: 768px) {
+  .variant-grid table,
+  .variant-grid tbody,
+  .variant-grid tbody th,
+  .variant-grid tbody td {
+    display: block;
+  }
+
+  .variant-grid thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+
+  .variant-grid thead th {
+    border: 0;
+  }
+
+  /* Here the headings are only for sorting, and photos do not sort. */
+  .variant-grid thead th:first-child {
+    display: none;
+  }
+
+  .variant-grid tbody tr {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--theme-elevation-200);
+  }
+
+  /* The name comes before the photo, so that each block starts with it. */
+  .variant-grid tbody th {
+    order: -1;
+  }
+
+  .variant-grid tbody th,
+  .variant-grid tbody td {
+    width: auto;
+    padding: 0.25rem 0;
+    border: 0;
+  }
+
+  .variant-grid tbody td[data-label] input[type='text'] {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .variant-grid tbody td[data-label] {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    align-items: center;
+  }
+
+  .variant-grid tbody td[data-label]::before {
+    content: attr(data-label);
+  }
+
+  .variant-grid tbody td[data-label] .admin-error {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .variant-grid td[data-label='Active'] input {
+    justify-self: start;
+    margin: 0;
+  }
+}
