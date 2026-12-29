@@ -4,7 +4,7 @@ The smallest Payload store that is safe to sell from. It sells from a simple car
 
 The store stays small and readable, but its catalogue is built the way a real shop's would be: products with variants, a SKU for each variant, UUIDs, and an order number on each order.
 
-Other documents: [ADMIN-GUIDE.md](ADMIN-GUIDE.md) for the shop owner, [API.md](API.md) for the routes, [DATABASE.md](DATABASE.md) for the tables, [PATTERNS.md](PATTERNS.md) for the tricky code.
+Other documents: [USERS-GUIDE.md](USERS-GUIDE.md) for the shop owner, [API.md](API.md) for the routes, [DATABASE.md](DATABASE.md) for the tables, [PATTERNS.md](PATTERNS.md) for the tricky code.
 
 ## In and out
 

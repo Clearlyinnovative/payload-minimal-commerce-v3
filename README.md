@@ -1,6 +1,6 @@
 # Minimal Commerce
 
-A simple store built with Payload 3 and Next.js, small enough to read from start to end. Use it to learn how a store works, or as the start of your own. Shoppers fill a cart and pay on [Stripe](https://stripe.com/global)'s page (check that Stripe serves your country). You manage products and orders in Payload's admin. [What the store does](docs/SPEC.md) describes it, and the [admin guide](docs/ADMIN-GUIDE.md) is for the person who runs the shop.
+A simple store built with Payload 3 and Next.js, small enough to read from start to end. Use it to learn how a store works, or as the start of your own. Shoppers fill a cart and pay on [Stripe](https://stripe.com/global)'s page (check that Stripe serves your country). You manage products and orders in Payload's admin. [What the store does](docs/SPEC.md) describes it, and the [users guide](docs/USERS-GUIDE.md) shows the person who runs the shop how to use it, with pictures.
 
 If you need customer accounts, a page builder or product search, look at [Payload's own ecommerce template](https://github.com/payloadcms/payload/tree/main/templates/ecommerce) instead.
 
@@ -14,7 +14,17 @@ Check Node first with `node -v`. With an older one, `npm ci` only warns, so it i
 
 The commands are written for macOS and Linux. On Windows, run them in WSL. We haven't tried that.
 
-1. Get a copy: on GitHub, press **Code**, then **Download ZIP**, or clone it. Open a terminal in its folder and run `npm ci`. A warning about install scripts is normal.
+1. Get a copy. Open a terminal in the folder where you keep your projects and run:
+
+   ```bash
+   npx create-next-app@latest my-store --skip-install --example https://github.com/Clearlyinnovative/payload-minimal-commerce-v3
+   ```
+
+   If it asks to install `create-next-app`, answer `y`. It puts the store in a new folder, `my-store`. Its last lines suggest `npm run dev`, but the store needs the steps below first: run `cd my-store`, then `npm ci`. A warning about install scripts is normal.
+
+   Or get the copy from GitHub: press **Use this template** to make your own repository and clone it, or press **Code**, then **Download ZIP**, and unzip it. Open a terminal in its folder and run `npm ci`.
+
+   Stay in that folder for the steps below.
 2. `cp .env.example .env`, then set two values in `.env`. Step 3 says when the database addresses need to change too.
    - `PAYLOAD_SECRET`: run `openssl rand -hex 32` and paste what it prints.
    - `STRIPE_SECRET_KEY`: do parts 1 to 3 of [Stripe setup](docs/STRIPE-SETUP.md), which install Stripe's tool, sign in and copy your test key. The webhook secret comes in step 6.
@@ -78,14 +88,9 @@ With **neither** the webhook nor the schedule, paid orders never show as paid, a
 
 Your host must be able to run a command every minute.
 
-**Photos need real storage.** The store saves them in the `media/` folder on the server's own disk. That works on your computer, and on a server whose disk is kept and backed up. Many hosts wipe the disk on every release, and the photos go with it. There, add one of [Payload's storage adapters](https://payloadcms.com/docs/upload/storage-adapters), such as the one for Amazon S3 or Vercel Blob. The store doesn't include one.
+**Photos need real storage.** The store saves them in the `media/` folder on the server's own disk. That works on your computer, and on a server whose disk is kept and backed up. Many hosts wipe the disk on every release, and the photos go with it. There, add one of [Payload's storage adapters](https://payloadcms.com/docs/upload/storage-adapters), such as the one for Amazon S3 or Vercel Blob. The store doesn't include one. It can add columns to the photos table, so afterwards [make and run a migration](#commands).
 
-**Vercel:** the store doesn't run there as it is. You would have to add two things:
-
-- **An address for `orders:check`.** [Vercel's cron jobs](https://vercel.com/docs/cron-jobs) call a web address, and `orders:check` is a command. Add a route that calls `checkOrders`, and have it [check a secret](https://vercel.com/docs/cron-jobs/manage-cron-jobs). Cron jobs run once a day at most on the free plan, and every minute on Pro.
-- **Photo storage.** Vercel doesn't keep the `media/` folder. Add Payload's Vercel Blob adapter with `clientUploads` on, because Vercel limits uploads through the site to 4.5 MB by default.
-
-Vercel's [terms](https://vercel.com/legal/terms) keep the free plan for personal or non-commercial use. None of this has been tried with this store.
+**Vercel:** this version isn't enough there: photos can't be saved, and nothing can run `orders:check`. Use the [`vercel` branch](https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/tree/vercel) instead. It is the same store with both solved, and its guide takes you from nothing to a test site.
 
 ## Commands
 
