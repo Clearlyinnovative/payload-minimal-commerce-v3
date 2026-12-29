@@ -45,7 +45,7 @@ PORT="8080"
 
 - `STRIPE_SECRET_KEY` is empty, so whoever deploys is asked for it.
 - `STRIPE_WEBHOOK_SECRET` can't be known before the address exists. The made-up value lets the store build, is different in every deployment, so nobody can guess it, and is refused with a live Stripe key.
-- `RAILPACK_NODE_VERSION` keeps the build on Node 24. Without it, Railway's builder reads `engines` in `package.json` and would likely pick the newest line. [RAILWAY.md](RAILWAY.md) gives the console a path with `24` in it, so change the two together.
+- `RAILPACK_NODE_VERSION` keeps the build on Node 24. Without it, Railway's builder reads `engines` in `package.json` and would likely pick the newest line. [RAILWAY.md](RAILWAY.md) gives the console a path with `24` in it, so change it there and on both services together.
 
 ## `orders-check`
 

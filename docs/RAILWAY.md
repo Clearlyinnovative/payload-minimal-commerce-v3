@@ -10,7 +10,7 @@ The store is the same as the [`main` branch](../README.md). Nothing in the code 
 
 ## Before you start
 
-- A [Railway](https://railway.com) account. **This costs money:** take the Hobby plan, which is [$5 a month and includes $5 of use](https://docs.railway.com/pricing/plans). You pay more if you use more. The Free plan can't run the store: it allows [one volume and no scheduled jobs](https://docs.railway.com/pricing/free-plan), and this store needs two volumes and one scheduled job. A new account's trial may run it for a while. Move to Hobby before the trial ends, or you lose the check, and later your data.
+- A [Railway](https://railway.com) account. **This costs money:** take the Hobby plan, which is [$5 a month and includes $5 of use](https://docs.railway.com/pricing/plans). You pay more if you use more. The Free plan can't run the store: it allows [one volume and no scheduled jobs](https://docs.railway.com/pricing/free-plan), and this store needs two volumes and one scheduled job. A new account's trial can run it for up to 30 days or $5 of use, if Railway has verified your GitHub account. When the trial ends, the whole store stops, and 30 days later Railway deletes its photos and data. Move to Hobby before then.
 - A [Stripe](https://stripe.com/global) account in test mode, and your [test secret key](STRIPE-SETUP.md#3-add-your-secret-key), which starts with `sk_test_`.
 
 ## Set it up
@@ -25,7 +25,7 @@ The store is the same as the [`main` branch](../README.md). Nothing in the code 
 
 2. **Find your address.** Choose `store`, open **Settings**, and look under **Public Networking**. It ends in `.up.railway.app`. Opening it shows **This store isn't set up yet**. That is right: the store stays closed until it has an admin.
 
-3. **Tell Stripe where to send payment messages.** In Stripe's test mode, [add a webhook](STRIPE-SETUP.md#a-live-site) for `https://<your address>/stripe-webhook`, and copy its signing secret, which starts with `whsec_`. In Railway, choose `store`, open **Variables**, and replace the value of `STRIPE_WEBHOOK_SECRET` with it. The value there now is a made-up one. Then press **Deploy** to apply the change. Railway may put a warning about egress fees beside `SITE_URL`. Leave it as it is: it is the address shoppers use.
+3. **Tell Stripe where to send payment messages.** In Stripe's test mode, [add a webhook](STRIPE-SETUP.md#a-live-site) for `https://<your address>/stripe-webhook`, and copy its signing secret, which starts with `whsec_`. In Railway, choose `store`, open **Variables**, and replace the value of `STRIPE_WEBHOOK_SECRET` with it. The value there now is a made-up one. Then press **Deploy** to apply the change. (`orders-check` doesn't use this one.) Railway may put a warning about egress fees beside `SITE_URL`. Leave it as it is: it is the address shoppers use.
 
 4. **Open a terminal inside your store.** In Railway, choose `store`, then **Console**. It opens in your browser, in the store's folder, so there is nothing to install. Each time you open it, first tell it where Node is:
 
@@ -51,7 +51,7 @@ The store is the same as the [`main` branch](../README.md). Nothing in the code 
 
 ## Check that the order check runs
 
-Choose `orders-check` and open its latest run's log. It should hold a line such as `orders:check: 0 overdue, 0 failed.` A run that fails means an order could not be checked: the line above says why.
+Choose `orders-check` and open its latest run's log. It should hold a line such as `orders:check: 0 overdue, 0 failed.` A run that fails means the check did not finish: the lines above say why.
 
 ## How long items are held
 
@@ -59,7 +59,7 @@ Choose `orders-check` and open its latest run's log. It should hold a line such 
 
 ## Change settings
 
-Change them on `store`, under **Variables**, then press **Deploy**. `orders-check` copies `store`'s settings, so after any change, deploy `orders-check` again too.
+Change them on `store`, under **Variables**, then press **Deploy**. `orders-check` copies `store`'s settings, so redeploy it after any change: choose `orders-check`, open **Deployments**, press the three dots on the latest one and choose **Redeploy**. Then look at its next run's log, to see that it still works.
 
 ## Your photos and your data
 
@@ -75,18 +75,19 @@ The database is updated by itself before each release (`npm run migrate`). If th
 
 ## Before you sell for real
 
-- Deal with [everything on this list](../README.md#before-you-sell-for-real), and follow [Going live](../README.md#going-live). On Railway the order check runs every 5 minutes, not every minute.
-
-Make the live shop in this order:
+Deal with [everything on this list](../README.md#before-you-sell-for-real). [Going live](../README.md#going-live) explains the steps for any host. On Railway, do them this way instead, with the order check every 5 minutes, not every minute:
 
 1. Deploy the template into a **new project**, with your **test** key, so the live store has a new, empty database. Don't run `seed` there. The build refuses a live key while the webhook secret is still the made-up one.
-2. If you [add your own domain](https://docs.railway.com/networking/domains/working-with-domains), do it now, and set `SITE_URL` on `store` to exactly that `https://` address.
+2. If you [add your own domain](https://docs.railway.com/networking/domains/working-with-domains), do it now, and set `SITE_URL` on `store` to exactly that `https://` address, in small letters with no slash at the end. Wait until Railway shows the domain as working.
 3. In Stripe's **live** mode, add a webhook for `https://<your address>/stripe-webhook`.
-4. On `store`, replace `STRIPE_SECRET_KEY` with your live key and `STRIPE_WEBHOOK_SECRET` with the new webhook's secret, both before you press **Deploy**. Set `CURRENCY` and `SHIPPING_COUNTRIES` to yours: the template has `usd` and `US`. Then deploy `orders-check` too.
-5. Make your admin login, as in steps 4 and 5 above.
-6. Make one small real purchase, see that it shows **Paid**, and refund it in Stripe.
+4. On `store`, replace `STRIPE_SECRET_KEY` with your live key and `STRIPE_WEBHOOK_SECRET` with the new webhook's secret, both before you press **Deploy**. Set `CURRENCY` and `SHIPPING_COUNTRIES` to yours: the template has `usd` and `US`. Then redeploy `orders-check`, as under [Change settings](#change-settings). Its next run's log should say `0 failed`.
+5. Make your admin login, as in steps 4 and 5 of [Set it up](#set-it-up).
+6. Make one small real purchase, see that it shows **Paid**, and refund it in Stripe. The order stays **Paid**, so add 1 to that variant's total stock.
+7. Start a second checkout, then close Stripe's page without paying. Within about 15 minutes the order should show **Not completed**. That shows `orders-check` works with your live key.
 
-- Read [the log](SPEC.md#what-to-watch-in-the-log) of both services now and then. Some problems show up nowhere else.
+If you add or change your domain later, change `SITE_URL` on `store` and deploy it, redeploy `orders-check`, and change the webhook's address in Stripe.
+
+Read [the log](SPEC.md#what-to-watch-in-the-log) of both services now and then. Some problems show up nowhere else.
 
 ## Remove it
 
