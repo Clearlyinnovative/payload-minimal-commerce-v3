@@ -86,9 +86,11 @@ Each file in `src/` starts by saying what it is for, except the ones Payload gen
 
 With **neither** the webhook nor the schedule, paid orders never show as paid, and every abandoned checkout holds its items for good.
 
-Your host must be able to run a command every minute.
+Your host must be able to run a command every minute. A host whose shortest schedule is longer works too, with items held a little longer.
 
 **Photos need real storage.** The store saves them in the `media/` folder on the server's own disk. That works on your computer, and on a server whose disk is kept and backed up. Many hosts wipe the disk on every release, and the photos go with it. There, add one of [Payload's storage adapters](https://payloadcms.com/docs/upload/storage-adapters), such as the one for Amazon S3 or Vercel Blob. The store doesn't include one. It can add columns to the photos table, so afterwards [make and run a migration](#commands).
+
+**Railway:** this version runs there as it is, on a paid plan, with the order check every 5 minutes. [RAILWAY.md](docs/RAILWAY.md) takes you from nothing to a test site.
 
 **Vercel:** this version isn't enough there: photos can't be saved, and nothing can run `orders:check`. Use the [`vercel` branch](https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/tree/vercel) instead. It is the same store with both solved, and its guide takes you from nothing to a test site.
 
