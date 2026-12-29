@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minimal Commerce: a simple Payload store template</title>
+<meta name="description" content="A Payload CMS store template small enough to read: products with variants, a cart, Stripe checkout and orders. Free under the MIT license.">
+<link rel="canonical" href="https://clearlyinnovative.github.io/payload-minimal-commerce-v3/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clearlyinnovative.github.io/payload-minimal-commerce-v3/">
+<meta property="og:title" content="Minimal Commerce: a simple Payload store template">
+<meta property="og:description" content="A Payload CMS store template small enough to read: products with variants, a cart, Stripe checkout and orders. Free under the MIT license.">
+<meta property="og:image" content="https://clearlyinnovative.github.io/payload-minimal-commerce-v3/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Payload store small enough to read, beside three sample art prints">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--brand:#0f5569;--deep:#0b3d4c;--teal:#18758f;--sun:#facc15;--bg:light-dark(#fff,#0a1a20);--ink:light-dark(#13252c,#eaf4f7);--soft:light-dark(#465a62,#b3c8d0);--line:light-dark(#cbdce2,#28454f);--key:light-dark(#18758f,#7cc4d8);--zone:light-dark(#e3f1f5,#112c35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,20px)}
+section .in{padding-block:clamp(48px,7vw,96px)}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(36px,5.2vw,64px);font-weight:800;letter-spacing:-.025em}h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.02em;max-width:22ch}h3{font-size:20px}
+p{margin:0;max-width:62ch}.lead{margin-top:16px;color:var(--soft);font-size:18px}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+code,pre{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px}code{overflow-wrap:anywhere}
+pre{margin:0;padding:22px;background:#08242d;color:#e2f0f4;line-height:1.65;overflow-x:auto;border-radius:6px}pre b{color:#ffd84d;font-weight:600}
+img{display:block;width:100%;height:auto}figure{margin:0}figcaption{margin-top:12px;color:var(--soft);font-size:15px}
+.shot{border:1px solid var(--line);border-radius:6px}
+header{background:var(--brand);color:#fff;overflow:hidden}
+.top{background:#fff;color:#13252c}.top img{width:148px;height:auto}.top .logo{margin-right:18px;flex:none}nav{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding-block:14px}nav strong{margin-right:auto;font-size:18px;padding-left:18px;border-left:1px solid #cbdce2;line-height:32px}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero>div:first-child{padding-block:clamp(28px,5vw,72px)}.hero p{margin-top:20px;font-size:19px;color:#d3e8ee;max-width:46ch}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid #fff}.go a:first-child{background:#fff;color:var(--brand)}
+.prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);align-items:end}.prints svg{display:block;width:100%;height:auto;box-shadow:0 18px 30px #04202966}.prints svg:nth-child(1){transform:translateY(7%)}.prints svg:nth-child(2){transform:translateY(-5%)}.prints svg:nth-child(3){transform:translateY(12%)}
+.facts{background:var(--teal);color:#fff}.facts .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:28px}.facts b{display:block;font-size:clamp(32px,4vw,52px);line-height:1;font-weight:800;letter-spacing:-.02em}.facts span{display:block;margin-top:8px;font-size:16px;max-width:34ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin-top:36px;align-items:start}
+.wide{margin-top:clamp(28px,4vw,48px)}
+.learn{background:var(--deep);color:#fff;--soft:#bcd9e2}.pick{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,2fr);gap:32px;margin-top:36px}
+#list{display:flex;flex-direction:column}#list button{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;padding:11px 14px;border-top:1px solid #2c6d80;font-weight:600}#list button:hover{background:#0f5569}#list button[aria-selected=true]{background:var(--sun);color:#14182b}#list button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+#show h3{font-size:24px}#show p{margin:10px 0 18px;color:#d3e8ee}#show small{display:block;margin-top:10px;font-size:14px;color:#bcd9e2}
+.zone{background:var(--zone)}ol{list-style:none;margin:36px 0 0;padding:0}
+.edits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.edits li p{margin:8px 0 14px}
+.sale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}.sale li{border-top:6px solid var(--key);padding:16px 20px 0 0}.sale li:nth-child(2){border-color:var(--teal)}.sale p{margin-top:8px;color:var(--soft);font-size:16px}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:36px}.fit ul{margin:14px 0 0;padding:0;list-style:none}.fit li{padding:11px 0;border-top:1px solid var(--line)}
+.end{background:var(--brand);color:#fff;--soft:#d3e8ee}.end .two{align-items:center;margin-top:0}
+.by{background:#fff;color:#13252c;--soft:#465a62}.by .in{display:grid;grid-template-columns:minmax(200px,320px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;padding-block:clamp(40px,5vw,72px)}.by .go a{border-color:#18758f;color:#0f5569}.by .go a:first-child{background:#18758f;color:#fff}.by a:focus-visible,.top a:focus-visible{outline-color:#18758f}footer{background:var(--deep);color:#d3e8ee}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:26px;font-size:15px}footer span{margin-right:auto}
+@media(max-width:860px){.by .in{grid-template-columns:minmax(0,1fr)}.by img{max-width:240px}.hero,.two,.pick,.fit,.edits{grid-template-columns:minmax(0,1fr)}.hero{gap:8px}.hero>div:first-child{padding-bottom:20px}.prints{margin-bottom:-34px}.sale{grid-template-columns:minmax(0,1fr);gap:22px}#list{flex-flow:row wrap;gap:8px}#list button{border:1px solid #4f91a5;border-radius:6px;font-size:16px}nav a{font-size:15px}nav strong{flex:0 0 calc(100% - 132px);margin:0;padding-left:12px}.top .logo{margin:0;width:112px}.top img{width:112px}nav{gap:0 20px}}
+.scroll{overflow-x:auto}@media(max-width:560px){nav{gap:0 14px}nav a{font-size:14px;white-space:nowrap}.scroll img{width:760px;max-width:none}.facts .in{grid-template-columns:minmax(0,1fr);gap:20px}pre{padding:16px}code,pre{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="top"><div class="in">
+<nav aria-label="Page"><a class="logo" href="https://clearlyinnovative.com"><img src="img/clearly-innovative.webp" width="640" height="247" alt="Clearly Innovative"></a><strong>Minimal Commerce</strong><a href="#store">Store</a><a href="#learn">Payload</a><a href="#customize">Customize</a><a href="#scope">Included</a><a href="#live">Go live</a></nav></div></div>
+<div class="in"><div class="hero"><div><h1>A Payload store small enough to read</h1>
+<p>A starter template with products, variants, a cart, Stripe checkout and orders. Use it to learn how Payload works, then make it your own.</p>
+<div class="go"><a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3">Get the code on GitHub</a><a href="#learn">See how it works</a></div></div>
+<div class="prints">
+<svg viewBox="0 0 800 1000" role="img" aria-label="Red Sun, a sample print"><rect width="800" height="1000" fill="#fef3c7"/><circle cx="400" cy="440" r="240" fill="#dc2626"/><path d="M0 620H800V1000H0Z" fill="#292524"/><g stroke="#fef3c7" stroke-width="10"><path d="M230 670H570M290 730H510M340 790H460"/></g></svg>
+<svg viewBox="0 0 800 1000" role="img" aria-label="Green Hills, a sample print"><rect width="800" height="1000" fill="#ecfccb"/><circle cx="560" cy="270" r="120" fill="#facc15"/><path d="M0 620Q220 420 470 620T800 560V1000H0Z" fill="#65a30d"/><path d="M0 760Q300 590 560 760T800 740V1000H0Z" fill="#3f6212"/></svg>
+<svg viewBox="0 0 800 1000" role="img" aria-label="Blue Print, a sample print"><rect width="800" height="1000" fill="#f8fafc"/><rect x="34" y="34" width="732" height="932" fill="#1e3a8a"/><g fill="none" stroke="#f8fafc" stroke-width="6"><circle cx="400" cy="420" r="230"/><circle cx="400" cy="420" r="140"/><path d="M100 760H700M160 820H640M400 80V760"/></g></svg>
+</div></div></div></header>
+
+<div class="facts"><div class="in"><div><b>About 3,200</b><span>lines of TypeScript, comments included, without tests and generated files</span></div><div><b>210</b><span>automated tests, including shoppers racing for the last item</span></div><div><b>5</b><span>Payload collections: products, variants, orders, photos and admins</span></div></div></div>
+
+<main>
+<section id="store"><div class="in"><h2>From product page to paid order</h2>
+<p class="lead">These are screenshots of the template with its sample products, not mock-ups.</p>
+<div class="two"><figure><picture><source media="(max-width:560px)" srcset="img/product-phone.webp" width="780" height="1560"><img class="shot" src="img/product.webp" width="1100" height="760" alt="Product page for Green Hills with size, frame and quantity choices and an Add to cart button"></picture><figcaption>Each size and frame has its own price, stock and SKU.</figcaption></figure>
+<figure><picture><source media="(max-width:560px)" srcset="img/cart-phone.webp" width="780" height="1560"><img class="shot" src="img/cart.webp" width="1100" height="760" alt="Cart with two prints, quantities and a total of $85.00"></picture><figcaption>The cart needs no account. Payment happens on Stripe’s page.</figcaption></figure></div>
+<figure class="wide"><div class="scroll" tabindex="0" role="group" aria-label="Screenshot of the price and stock grid"><img class="shot" src="img/grid.webp" width="2340" height="875" loading="lazy" alt="Payload admin with four variants in one table: photo, name, SKU, price, total stock, left and active"></div><figcaption>Payload supplies the admin. One custom grid shows the photo, price and stock of every variant in one place. Here two variants have been given their own photo.</figcaption></figure>
+</div></section>
+
+<section id="learn" class="learn"><div class="in"><h2>Each Payload feature does a real job here</h2>
+<p class="lead">Pick a feature to see where the store uses it. The code comes from the template.</p>
+<div class="pick"><div id="list" role="tablist" aria-label="Payload features"></div><div id="show" role="tabpanel" aria-live="polite"></div></div>
+</div></section>
+
+<section id="customize" class="zone"><div class="in"><h2>Add a field in two lines. Change the look in two more.</h2>
+<p class="lead" style="color:inherit">We gave every print an artist and swapped two colors. These are all the lines we edited by hand.</p>
+<ol class="edits">
+<li><h3>Tell Payload about the field</h3><p><code>src/store/products.ts</code></p><pre>{ name: 'description', type: 'textarea' },
+<b>{ name: 'artist', type: 'text' },</b></pre></li>
+<li><h3>Show it to shoppers</h3><p><code>src/app/(shop)/products/[slug]/page.tsx</code></p><pre><b>{product.artist &amp;&amp; &lt;p&gt;By {product.artist}&lt;/p&gt;}</b></pre></li>
+<li><h3>Pick your colors</h3><p><code>src/app/(shop)/shop.css</code></p><pre>--paper: <b>#fff1e6</b>;
+--accent: <b>#c2410c</b>;</pre></li>
+<li><h3>Let Payload do the rest</h3><p>It writes the types and the database migration for you.</p><pre>npm run generate
+npm run migrate:create -- artist
+npm run migrate</pre></li></ol>
+<div class="two"><figure><img class="shot" src="img/custom-product.webp" width="1100" height="760" loading="lazy" alt="The same product page with a peach background, orange button and the line By Mara Lind"><figcaption style="color:inherit">The shop afterwards, with new colors and the artist’s name.</figcaption></figure>
+<figure><img class="shot" src="img/custom-admin.webp" width="1100" height="760" loading="lazy" alt="Payload product form with a new Artist field"><figcaption style="color:inherit">The admin afterwards. Payload added the Artist box by itself.</figcaption></figure></div>
+</div></section>
+
+<section><div class="in"><h2>Simple to read, careful with money</h2><p class="lead">What happens when someone buys, from cart to paid order.</p>
+<ol class="sale"><li><h3>Send the cart</h3><p>The browser sends items and quantities. It never sends a price.</p></li><li><h3>Hold the stock</h3><p>The store locks the items, then counts what’s left. Two shoppers can’t both get the last one.</p></li><li><h3>Open Stripe</h3><p>The shopper pays on Stripe’s page, so card numbers never reach the store.</p></li><li><h3>Hear from Stripe</h3><p>Stripe calls your site’s webhook, and only Stripe’s word marks an order paid. The thank-you page can’t.</p></li><li><h3>Or let go</h3><p>If the shopper backs out or runs out of time, the items go back on sale. A job run every minute (cron) catches what’s left over.</p></li></ol>
+</div></section>
+
+<section id="scope" style="border-top:1px solid var(--line)"><div class="in"><h2>Small on purpose</h2><p class="lead">If you don’t need it to sell one product, it isn’t here. That leaves less to learn, and room for your own ideas.</p>
+<div class="fit"><div><h3>Included</h3><ul><li>Products with photos, options and variants</li><li>Price, stock and SKU for each variant</li><li>Cart for up to 20 different items</li><li>Stripe Checkout for cards and card wallets</li><li>Orders with an order number and a shipped box</li><li>A command that settles unpaid and missed orders</li><li>Product data for Google, and a sitemap</li><li>Guides to the API, database, admin and Stripe setup</li></ul></div>
+<div><h3>Left for you to add</h3><ul><li>Contact, delivery, returns and privacy pages</li><li>Emails, to you or your shoppers: the store sends none</li><li>Customer accounts, product search and categories</li><li>Tax and shipping rates</li><li>Discount codes</li><li>Refunds and cancellations, which you do in Stripe</li><li>An online withdrawal button, needed to sell to consumers in the EU</li><li>Other payment providers</li><li>Hosted photo storage, which some web hosts require</li><li>A request limit on checkout, usually set at your host</li></ul></div></div>
+</div></section>
+
+<section id="live" class="zone"><div class="in"><h2>A live store needs two things switched on</h2>
+<p class="lead" style="color:inherit">Neither one is set up by installing the code.</p>
+<ol class="edits">
+<li><h3>A Stripe webhook</h3><p>In Stripe, give it your site’s address, so Stripe can tell the store that someone paid. <strong>Without it, paid orders don’t show as paid.</strong></p><pre>https://your-shop.example/stripe-webhook
+checkout.session.completed
+checkout.session.expired</pre></li>
+<li><h3>A job every minute</h3><p>Have your server run <code>npm run orders:check</code>. It frees items from abandoned checkouts on time and catches payments whose message was missed. Without it, abandoned items stay held for 31 minutes or more. With neither the job nor the webhook, they stay held for good.</p><pre>npm run orders:check</pre></li></ol>
+<p class="wide">You also need HTTPS, Postgres with backups, a place that keeps uploaded photos, and your own legal pages. A host that can only call a web address on a schedule can’t run the job. The setup guides list the steps in order.</p>
+</div></section>
+
+<section class="end"><div class="in"><div class="two"><div><h2>Running on your computer in a few commands</h2><p class="lead">You need Node 24.22.3 or newer in the 24 line, Postgres 16, a Stripe account in test mode and Stripe’s command-line tool. Pause after copying the settings file to fill it in and create the two databases. <code>admin:create</code> asks for your email and a password. To test a purchase, keep <code>stripe listen</code> running in a second terminal.</p><p class="lead">The template is free to use under the MIT license. <a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3">Get it on GitHub</a>, where the README walks through every step.</p></div>
+<pre># in the folder you downloaded
+npm ci
+cp .env.example .env
+
+# fill in .env, create the databases, then
+npm run migrate
+npm run admin:create
+npm run seed
+npm run dev</pre></div></div></section>
+<section class="by"><div class="in"><img src="img/clearly-innovative.webp" width="640" height="247" alt="Clearly Innovative">
+<div><h2>Made by Clearly Innovative</h2><p class="lead">We build mobile and web apps in Washington, DC. This template shows how we work: small, tested code that you can read and change.</p>
+<div class="go"><a href="https://www.clearlyinnovative.com/contact">Talk to us about your store</a><a href="https://clearlyinnovative.com">See our work</a></div></div></div></section>
+</main>
+<footer><div class="in"><span>Built by <a href="https://clearlyinnovative.com">Clearly Innovative</a></span><span style="margin:0"><a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3">Code on GitHub</a>. Payload 3.97, Next.js 16, Postgres, Stripe</span></div></footer>
+<script>{
+const items=[
+['Collections','A collection is a config object. From it Payload makes the database table, the admin screens and the REST API.','src/store/products.ts',`export const products: CollectionConfig = {
+  slug: 'products',
+  admin: { useAsTitle: 'title', defaultColumns: ['title', 'slug', 'forSale', 'updatedAt'] },`],
+['Access control','Rules sit beside the data. Admins see everything, and shoppers see only products that are for sale.','src/store/products.ts',`  access: {
+    read: ({ req }) => isAdmin({ req }) || { forSale: { equals: true } },
+    create: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
+  },`],
+['Hooks','Code that runs when data changes. Save a product with sizes and frames, and a hook makes a variant for every combination.','src/store/products.ts',`const makeVariants: CollectionAfterChangeHook<Product> = async ({ doc, previousDoc, operation, req }) => {
+  await syncVariants(req, doc.id, operation === 'update' ? (previousDoc.options ?? []) : undefined)
+  return doc
+}`],
+['Virtual fields','A value that is worked out when read, not stored. Stock left is counted from the orders each time, so it can’t drift.','src/store/variants.ts',`      name: 'left',
+      type: 'number',
+      virtual: true,
+      admin: { readOnly: true, description: 'Counted from the total stock and the orders.' },`],
+['Custom admin fields','Swap in your own React component for one field and keep the rest of the admin. This line adds the price and stock grid.','src/store/products.ts',`      name: 'variants',
+      type: 'join',
+      collection: 'variants',
+      on: 'product',
+      defaultLimit: 0,
+      admin: { components: { Field: variantGrid(LOWEST_PRICE) } },`],
+['Local API','Pages read the database directly, with no web request. These options keep the access rules on and return every record.','src/store/products.ts',`  const shopper = { overrideAccess: false, pagination: false, depth: 1 } as const
+  const { docs: found } = await payload.find({ collection: 'products', where, joins: false, ...shopper })`]]
+const list=document.getElementById('list'),show=document.getElementById('show'),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;')
+list.innerHTML=items.map(([n],i)=>`<button role="tab" id="t${i}" aria-controls="show">${n}</button>`).join('')
+const tabs=[...list.children],pick=i=>{const[n,why,file,code]=items[i];tabs.forEach((t,j)=>{t.setAttribute('aria-selected',i===j);t.tabIndex=i===j?0:-1});show.setAttribute('aria-labelledby','t'+i);show.innerHTML=`<h3>${n}</h3><p>${why}</p><pre tabindex="0">${esc(code)}</pre><small>From <code>${file}</code></small>`}
+tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const k=(i+d+tabs.length)%tabs.length;pick(k);tabs[k].focus()}}});pick(0)
+}</script></body></html>
