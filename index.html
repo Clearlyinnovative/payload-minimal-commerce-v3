@@ -47,13 +47,14 @@ header{background:var(--brand);color:#fff;overflow:hidden}
 .sale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}.sale li{border-top:6px solid var(--key);padding:16px 20px 0 0}.sale li:nth-child(2){border-color:var(--teal)}.sale p{margin-top:8px;color:var(--soft);font-size:16px}
 .fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);margin-top:36px}.fit ul{margin:14px 0 0;padding:0;list-style:none}.fit li{padding:11px 0;border-top:1px solid var(--line)}
 .end{background:var(--brand);color:#fff;--soft:#d3e8ee}.end .two{align-items:center;margin-top:0}
+.host{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin-top:36px}.host>div{display:flex;flex-direction:column;border-top:6px solid var(--key);padding-top:16px}.host p{margin-top:8px;color:var(--soft);font-size:16px}.host .btn{margin-top:auto;padding-top:20px}.btn a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;font-size:17px;text-decoration:none;border:2px solid var(--key);color:var(--ink)}.btn a:hover{text-decoration:underline;text-underline-offset:5px}
 .by{background:#fff;color:#13252c;--soft:#465a62}.by .in{display:grid;grid-template-columns:minmax(200px,320px) minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center;padding-block:clamp(40px,5vw,72px)}.by .go a{border-color:#18758f;color:#0f5569}.by .go a:first-child{background:#18758f;color:#fff}.by a:focus-visible,.top a:focus-visible{outline-color:#18758f}footer{background:var(--deep);color:#d3e8ee}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:26px;font-size:15px}footer span{margin-right:auto}
-@media(max-width:860px){.by .in{grid-template-columns:minmax(0,1fr)}.by img{max-width:240px}.hero,.two,.pick,.fit,.edits{grid-template-columns:minmax(0,1fr)}.hero{gap:8px}.hero>div:first-child{padding-bottom:20px}.prints{margin-bottom:-34px}.sale{grid-template-columns:minmax(0,1fr);gap:22px}#list{flex-flow:row wrap;gap:8px}#list button{border:1px solid #4f91a5;border-radius:6px;font-size:16px}nav a{font-size:15px}nav strong{flex:0 0 calc(100% - 132px);margin:0;padding-left:12px}.top .logo{margin:0;width:112px}.top img{width:112px}nav{gap:0 20px}}
+@media(max-width:860px){.host{grid-template-columns:minmax(0,1fr)}.host .btn{margin-top:0}.by .in{grid-template-columns:minmax(0,1fr)}.by img{max-width:240px}.hero,.two,.pick,.fit,.edits{grid-template-columns:minmax(0,1fr)}.hero{gap:8px}.hero>div:first-child{padding-bottom:20px}.prints{margin-bottom:-34px}.sale{grid-template-columns:minmax(0,1fr);gap:22px}#list{flex-flow:row wrap;gap:8px}#list button{border:1px solid #4f91a5;border-radius:6px;font-size:16px}nav a{font-size:15px}nav strong{flex:0 0 calc(100% - 132px);margin:0;padding-left:12px}.top .logo{margin:0;width:112px}.top img{width:112px}nav{gap:0 20px}}
 .scroll{overflow-x:auto}@media(max-width:560px){nav{gap:0 14px}nav a{font-size:14px;white-space:nowrap}.scroll img{width:760px;max-width:none}.facts .in{grid-template-columns:minmax(0,1fr);gap:20px}pre{padding:16px}code,pre{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header><div class="top"><div class="in">
-<nav aria-label="Page"><a class="logo" href="https://clearlyinnovative.com"><img src="img/clearly-innovative.webp" width="640" height="247" alt="Clearly Innovative"></a><strong>Minimal Commerce</strong><a href="#store">Store</a><a href="#learn">Payload</a><a href="#customize">Customize</a><a href="#scope">Included</a><a href="#live">Go live</a></nav></div></div>
+<nav aria-label="Page"><a class="logo" href="https://clearlyinnovative.com"><img src="img/clearly-innovative.webp" width="640" height="247" alt="Clearly Innovative"></a><strong>Minimal Commerce</strong><a href="#store">Store</a><a href="#learn">Payload</a><a href="#customize">Customize</a><a href="#scope">Included</a><a href="#host">Hosting</a></nav></div></div>
 <div class="in"><div class="hero"><div><h1>A Payload store small enough to read</h1>
 <p>A starter template with products, variants, a cart, Stripe checkout and orders. Use it to learn how Payload works, then make it your own.</p>
 <div class="go"><a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3">Get the code on GitHub</a><a href="#learn">See how it works</a></div></div>
@@ -71,6 +72,12 @@ header{background:var(--brand);color:#fff;overflow:hidden}
 <div class="two"><figure><picture><source media="(max-width:560px)" srcset="img/product-phone.webp" width="780" height="1560"><img class="shot" src="img/product.webp" width="1100" height="760" alt="Product page for Green Hills with size, frame and quantity choices and an Add to cart button"></picture><figcaption>Each size and frame has its own price, stock and SKU.</figcaption></figure>
 <figure><picture><source media="(max-width:560px)" srcset="img/cart-phone.webp" width="780" height="1560"><img class="shot" src="img/cart.webp" width="1100" height="760" alt="Cart with two prints, quantities and a total of $85.00"></picture><figcaption>The cart needs no account. Payment happens on Stripe’s page.</figcaption></figure></div>
 <figure class="wide"><div class="scroll" tabindex="0" role="group" aria-label="Screenshot of the price and stock grid"><img class="shot" src="img/grid.webp" width="2340" height="875" loading="lazy" alt="Payload admin with four variants in one table: photo, name, SKU, price, total stock, left and active"></div><figcaption>Payload supplies the admin. One custom grid shows the photo, price and stock of every variant in one place. Here two variants have been given their own photo.</figcaption></figure>
+</div></section>
+
+<section id="guide" class="zone"><div class="in"><div class="two" style="margin-top:0;align-items:center"><div><h2>A guide for the person who runs the shop</h2>
+<p class="lead" style="color:inherit">You don’t need to code to look after the store. The users guide goes from signing in to shipping the first order, with pictures. Then it covers new stock, sizes and colors, and refunds.</p>
+<p class="btn" style="margin-top:28px"><a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/blob/main/docs/USERS-GUIDE.md">Read the users guide</a></p></div>
+<figure><img class="shot" src="img/guide.webp" width="1400" height="513" loading="lazy" alt="The photo window in the admin, with a picture of a yellow moon chosen and described"><figcaption style="color:inherit">From step 2 of the guide: add a photo.</figcaption></figure></div>
 </div></section>
 
 <section id="learn" class="learn"><div class="in"><h2>Each Payload feature does a real job here</h2>
@@ -98,23 +105,33 @@ npm run migrate</pre></li></ol>
 </div></section>
 
 <section id="scope" style="border-top:1px solid var(--line)"><div class="in"><h2>Small on purpose</h2><p class="lead">If you don’t need it to sell one product, it isn’t here. That leaves less to learn, and room for your own ideas.</p>
-<div class="fit"><div><h3>Included</h3><ul><li>Products with photos, options and variants</li><li>Price, stock and SKU for each variant</li><li>Cart for up to 20 different items</li><li>Stripe Checkout for cards and card wallets</li><li>Orders with an order number and a shipped box</li><li>A command that settles unpaid and missed orders</li><li>Product data for Google, and a sitemap</li><li>Guides to the API, database, admin and Stripe setup</li></ul></div>
-<div><h3>Left for you to add</h3><ul><li>Contact, delivery, returns and privacy pages</li><li>Emails, to you or your shoppers: the store sends none</li><li>Customer accounts, product search and categories</li><li>Tax and shipping rates</li><li>Discount codes</li><li>Refunds and cancellations, which you do in Stripe</li><li>An online withdrawal button, needed to sell to consumers in the EU</li><li>Other payment providers</li><li>Hosted photo storage, which some web hosts require</li><li>A request limit on checkout, usually set at your host</li></ul></div></div>
+<div class="fit"><div><h3>Included</h3><ul><li>Products with photos, options and variants</li><li>Price, stock and SKU for each variant</li><li>Cart for up to 20 different items</li><li>Stripe Checkout for cards and card wallets</li><li>Orders with an order number and a shipped box</li><li>A command that settles unpaid and missed orders</li><li>Product data for Google, and a sitemap</li><li>A users guide with pictures, and guides to the API, database and Stripe setup</li></ul></div>
+<div><h3>Left for you to add</h3><ul><li>Contact, delivery, returns and privacy pages</li><li>Emails, to you or your shoppers: the store sends none</li><li>Customer accounts, product search and categories</li><li>Tax and shipping rates</li><li>Discount codes</li><li>Refunds and cancellations, which you do in Stripe</li><li>An online withdrawal button, needed to sell to consumers in the EU</li><li>Other payment providers</li><li>Hosted photo storage, which some web hosts require (the Vercel version has it)</li><li>A request limit on checkout, usually set at your host</li></ul></div></div>
 </div></section>
 
+<section id="host" style="border-top:1px solid var(--line)"><div class="in"><h2>Put it online</h2>
+<p class="lead">Start with a test site and Stripe’s test mode, so no shopper pays real money.</p>
+<div class="host">
+<div><h3>Vercel</h3><p>A version of the store made for Vercel. Its guide uses Neon’s free plan for the database and photos. Vercel’s own free plan is for personal, non-commercial use.</p><p class="btn"><a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/blob/vercel/docs/VERCEL.md">Open the Vercel guide</a></p></div>
+<div><h3>Railway</h3><p>One template sets up the store, its database, photo storage and the order check. You add your Stripe test key, the webhook and your admin login. It needs Railway’s Hobby plan, which is $5 a month and includes $5 of use. More use costs more. <a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/blob/main/docs/RAILWAY.md">Read the Railway guide</a> first.</p><p class="btn"><a href="https://railway.com/deploy/j2_GKU">Deploy on Railway</a></p></div>
+<div><h3>Your own server</h3><p>Any host that runs Node and Postgres, keeps files on disk and can run a command every minute.</p><p class="btn"><a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3#going-live">See the steps</a></p></div>
+</div></div></section>
+
 <section id="live" class="zone"><div class="in"><h2>A live store needs two things switched on</h2>
-<p class="lead" style="color:inherit">Neither one is set up by installing the code.</p>
-<p class="lead" style="color:inherit"><strong>Using Vercel?</strong> Follow the <a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/blob/vercel/docs/VERCEL.md">Vercel setup guide</a>. Its version of the store runs the order check for you, every 15 minutes. You still add the webhook.</p>
+<p class="lead" style="color:inherit">Neither one is set up by installing the code. The Vercel version and the Railway template come with the order check, every 15 and every 5 minutes. You still add the webhook. Step by step: <a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/blob/vercel/docs/VERCEL.md">Vercel setup guide</a> and <a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/blob/main/docs/RAILWAY.md">Railway setup guide</a>.</p>
 <ol class="edits">
 <li><h3>A Stripe webhook</h3><p>In Stripe, give it your site’s address, so Stripe can tell the store that someone paid. <strong>Without it, paid orders don’t show as paid.</strong></p><pre>https://your-shop.example/stripe-webhook
 checkout.session.completed
 checkout.session.expired</pre></li>
 <li><h3>A regular order check</h3><p>Have your server run <code>npm run orders:check</code> every minute. It frees items from abandoned checkouts on time and catches payments whose message was missed. Without it, abandoned items stay held for 31 minutes or more. With neither the job nor the webhook, they stay held for good.</p><pre>npm run orders:check</pre></li></ol>
-<p class="wide">You also need HTTPS, Postgres with backups, a place that keeps uploaded photos, and your own legal pages. If your host can’t run a command but can call a web address on a schedule, start from the Vercel version, which has an address for the check.</p>
+<p class="wide">You also need HTTPS, Postgres with backups, a place that keeps uploaded photos, and your own legal pages. If your host can’t run a command but can call a web address on a schedule, start from the Vercel version, which has an address for the check. The setup guides list the steps in order.</p>
 </div></section>
 
 <section class="end"><div class="in"><div class="two"><div><h2>Running on your computer in a few commands</h2><p class="lead">You need Node 24.22.3 or newer in the 24 line, Postgres 16, a Stripe account in test mode and Stripe’s command-line tool. Pause after copying the settings file to fill it in and create the two databases. <code>admin:create</code> asks for your email and a password. To test a purchase, keep <code>stripe listen</code> running in a second terminal, with the settings the README gives.</p><p class="lead">The template is free to use under the MIT license. <a href="https://github.com/Clearlyinnovative/payload-minimal-commerce-v3">Get it on GitHub</a>, where the README walks through every step.</p></div>
-<pre># in the folder you downloaded
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">npx create-next-app@latest my-store \
+  --skip-install --example \
+  https://github.com/Clearlyinnovative/payload-minimal-commerce-v3
+cd my-store
 npm ci
 cp .env.example .env
 
