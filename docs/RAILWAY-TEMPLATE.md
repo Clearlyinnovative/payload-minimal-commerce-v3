@@ -25,7 +25,7 @@ Railway's PostgreSQL database, added from **Add New**, then **Database**. Nothin
 | Volume | Mounted at `/app/media` |
 | Pre-deploy command | `npm run migrate` |
 | Start command | `npm run start` |
-| Healthcheck path | **None.** The store answers 503 until it has an admin, so a health check would fail the first deploy |
+| Healthcheck path | `/healthz`, which answers before there is an admin. Every other address answers 503 until then |
 
 Variables, for the raw editor:
 

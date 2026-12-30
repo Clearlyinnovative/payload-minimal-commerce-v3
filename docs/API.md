@@ -17,9 +17,13 @@ What the store does is in [SPEC.md](SPEC.md), the tables are in [DATABASE.md](DA
 | Variant `BLUE-PRINT-A3` | `0193f6a0-0000-7000-8000-0000000000b2` |
 | Order `MC-7K4Q9XBT` | `0193f6a0-0000-7000-8000-0000000000c1` |
 
+### Health check
+
+`GET /healthz` answers 200 with `ok`, before and after the first admin. It is for a host to ask whether the app is running. It doesn’t look at the database or Stripe.
+
 ### A closed store
 
-Until the first admin exists, **every address** answers 503, so make the admin first ([Running the store](SPEC.md#running-the-store)).
+Until the first admin exists, every address but [the health check](#health-check) answers 503, so make the admin first ([Running the store](SPEC.md#running-the-store)).
 
 <!-- check: closed -->
 ```sh

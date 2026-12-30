@@ -161,6 +161,7 @@ Tables the store builds itself use TanStack Table (`@tanstack/react-table` 9.3.7
 | `GET /cancel?code=…` | Stripe's back arrow | 303 to the cart, the product page or the home page |
 | `POST /cancel` | A shopper who came back with the browser's Back button | 200 `{ ended }`, or 400, 502 |
 | `POST /stripe-webhook` | Stripe's signed messages | 200, 400 or 500 |
+| `GET /healthz` | A host asking whether the app is running | 200 `ok` |
 
 The full reference is in [API.md](API.md). Redirects are built from `SITE_URL`, never from the request. The home address has no slash at the end.
 
@@ -312,7 +313,7 @@ The steps, in order, are in the README: [on your computer](../README.md#run-it-o
 
 `npm run admin:create` asks for an email and a password, and makes the first admin. It is the only way to make the first one. Passwords need at least 12 characters. Add more admins in the admin panel.
 
-**Until the first admin exists, every address answers 503,** so that nobody else can claim the store. On a host, its health check fails until you have run `admin:create` against the live database.
+**Until the first admin exists, every address answers 503,** so that nobody else can claim the store. The one exception is `/healthz`, which answers `ok` as soon as the app runs: give that address to a host’s health check. It doesn’t show that the database or Stripe works.
 
 For production:
 

@@ -29,6 +29,12 @@ test('every address is closed before the first admin', async () => {
   expect(page).toContain('This store isn’t set up yet')
   expect(page).not.toMatch(/payload|next|admin|npm|database/i)
 })
+test('the health check answers before the first admin, and opens nothing else', async () => {
+  const health = await visit('/healthz')
+  expect([health.status, await health.text(), health.headers.get('cache-control')]).toEqual([200, 'ok', 'no-store'])
+  expect(health.headers.get('x-middleware-next')).toBeNull()
+  for (const path of ['/healthz2', '/healthz/admin', '/api/healthz', '/HEALTHZ']) expect([path, (await visit(path)).status]).toEqual([path, 503])
+})
 test('nobody can make the first admin over the web', async () => {
   expect((await firstRegister()).status).toBe(403)
   expect((await api('POST', 'admins', login('web@example.com'))).status).toBe(403)
