@@ -1,4 +1,4 @@
-# Minimal Commerce
+# Payload CMS v3 Minimal Commerce
 
 A simple store built with Payload 3 and Next.js, small enough to read from start to end. Use it to learn how a store works, or as the start of your own. Shoppers fill a cart and pay on [Stripe](https://stripe.com/global)'s page (check that Stripe serves your country). You manage products and orders in Payload's admin. [What the store does](docs/SPEC.md) describes it, and the [users guide](docs/USERS-GUIDE.md) shows the person who runs the shop how to use it, with pictures.
 
