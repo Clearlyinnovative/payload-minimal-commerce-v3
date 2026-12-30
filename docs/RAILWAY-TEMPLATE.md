@@ -79,4 +79,4 @@ Use this wherever the button goes, as [RAILWAY.md](RAILWAY.md) does:
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/minimal-commerce-payload-397)
 ```
 
-The template is [in Railway's marketplace](https://railway.com/deploy/minimal-commerce-payload-397). Publishing it there changed its address, and the old one stopped working. After you publish, unpublish or rename it, open the address again. If it changed, change it here, in [RAILWAY.md](RAILWAY.md) and on the [store's page](https://clearlyinnovative.github.io/payload-minimal-commerce-v3/).
+The template is [in Railway's marketplace](https://railway.com/deploy/minimal-commerce-payload-397). Publishing it there changed its address, and the old one stopped working. After you publish, unpublish or rename it, open the address again. If it changed, change it here, in [RAILWAY.md](RAILWAY.md), in the [README](../README.md#put-it-online) and on the [store's page](https://clearlyinnovative.github.io/payload-minimal-commerce-v3/).

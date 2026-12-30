@@ -1,10 +1,19 @@
-# Minimal Commerce
+# Payload CMS v3 Minimal Commerce
 
 A simple store built with Payload 3 and Next.js, small enough to read from start to end. Use it to learn how a store works, or as the start of your own. Shoppers fill a cart and pay on [Stripe](https://stripe.com/global)'s page (check that Stripe serves your country). You manage products and orders in Payload's admin. [What the store does](docs/SPEC.md) describes it, and the [users guide](docs/USERS-GUIDE.md) shows the person who runs the shop how to use it, with pictures.
 
 If you need customer accounts, a page builder or product search, look at [Payload's own ecommerce template](https://github.com/payloadcms/payload/tree/main/templates/ecommerce) instead.
 
 Free to use, change and sell under the [MIT license](LICENSE), as long as you keep its notice.
+
+## Put it online
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/minimal-commerce-payload-397) [![Deploy with Vercel](https://vercel.com/button)](https://github.com/Clearlyinnovative/payload-minimal-commerce-v3/blob/vercel/docs/VERCEL.md)
+
+- **Railway** sets up the store, its database and its photo storage for you. It needs a paid plan and your Stripe test key. Open the [Railway guide](docs/RAILWAY.md) first: it says what to fill in, then how to add the webhook and make your admin login.
+- **Vercel** takes more steps, so its button opens a guide instead of deploying straight away. You can test on free plans.
+
+Both give you a test site. To learn how the store works, start on your computer.
 
 ## Run it on your computer
 
